@@ -1,5 +1,4 @@
-from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
+from database.connection import engine
 
 from etl.extractor import extract_data
 from etl.validator import validate_data
@@ -121,20 +120,6 @@ class InventoryETL:
 
 
 if __name__ == "__main__":
-
-    database_url = URL.create(
-        drivername="postgresql+psycopg2",
-        username="postgres",
-        password="Chakri",
-        host="localhost",
-        port=5432,
-        database="ETL_demo"
-    )
-
-    engine = create_engine(
-        database_url,
-        pool_pre_ping=True
-    )
 
     etl = InventoryETL(
         suppliers_file="data/suppliers.csv",
